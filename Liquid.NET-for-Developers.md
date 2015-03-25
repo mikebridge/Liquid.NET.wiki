@@ -1,0 +1,1 @@
+You can use Liquid.NET similar to the way that you use Liquid, but there are some significant differences.
