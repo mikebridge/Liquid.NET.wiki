@@ -17,8 +17,8 @@ There are several things missing from Liquid that are on the roadmap....
 
 One difference between Liquid.NET and Liquid is that Liquid.NET takes care of security for you.  There are no "Drops" to extend or interfaces to implement—Liquid.NET takes care of this for you.
 
-### Why should I use Liquid.NET over DotLiquid?
+### Liquid.NET or DotLiquid?
 
-DotLiquid is a great project and has been around for a lot longer than Liquid.NET and is more mature.  However, Liquid.NET is a more complete implementation of Liquid, and is built using a recursive-descent parser, so it is more flexible and extensible.  
+DotLiquid is a great project and has been around for a lot longer than Liquid.NET and is more mature.  However, we found that it lacked some existng Liquid features, and it was going to be difficult to implement other extensions that we want to add.  We wrote Liquid.NET as a more complete implementation of Liquid, and is built using a recursive-descent parser, so it is more robust, flexible and extensible.  
 
-There are several reasons that we are moving from DotLiquid to Liquid.NET, but the main reason is that Liquid is  central to our business and we wanted to ensure that we could provide a solid base to develop on.
+The bottom line why we developed Liquid.NET is that Liquid templates are one the core of our business, and we wanted to give ourselves a solid platform on which to innovate.
