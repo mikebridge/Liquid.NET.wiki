@@ -1,4 +1,4 @@
-### Tags and Filters Liquid.Net can span multiple lines:
+### Tags and Filters can span multiple lines:
 
 ```liquid
     {%
