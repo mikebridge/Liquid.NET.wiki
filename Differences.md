@@ -1,9 +1,1 @@
-### Tags and Filters can span multiple lines:
-
-```liquid
-    {%
-        for post in posts %}{{
-            post.field1 }}{%
-        endfor
-     %}";
-```
+Expressions in Liquid.NET can be grouped by parentheses, which is [not currently possible in liquid](https://github.com/Shopify/liquid/issues/138).
