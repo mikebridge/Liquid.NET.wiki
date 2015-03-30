@@ -8,7 +8,7 @@ If you know a Moustache- or Handlebar-style templating language, you are most of
 ### For Developers
 If you're a programmer, Liquid.NET makes it simple to:
 - provide data to your template designers
-- write extensions (filters, tags and blocks) without having to know much about Liquid.NET internals
+- write extensions (filters, tags and blocks) without having to worry too much about Liquid.NET internals, security, or text parsing.
 
 See [Liquid.NET for Developers](https://github.com/mikebridge/Liquid.NET/wiki/Liquid.NET-for-Developers) for more information on how to set up and use Liquid.NET.
 
