@@ -4,5 +4,5 @@ Expressions in Liquid.NET can be grouped by parentheses, which is [not currently
     {% if (false and true) or true %}Result #1 is true{% endif %}
     {% if false and (true or true) %}Result #2 is true{% endif %}
 ```
- 
-==> Result #1: true
+
+`==> Result #1 is true`
