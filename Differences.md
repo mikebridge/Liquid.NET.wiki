@@ -14,3 +14,5 @@ You can negate an expression with `not`:
 ```
 
 `===> Not false is true.`
+
+Liquid.NET does not throw errors to the caller.  By default it will try to recover, and render errors into the final version.  (You will be able to get a List of them---this is a TODO item.)  
