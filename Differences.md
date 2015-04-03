@@ -17,4 +17,19 @@ You can negate an expression with `not`:
 
 Liquid.NET does not throw errors to the caller.  By default it will try to recover, and render errors into the final version.  (You will be able to get a List of them---this is a TODO item.)  
 
-In standard Liquid, using a filter that doesn't exist will fail silently by default.  In Liquid.NET, referencing an undefined filter will throw an error.
+In Standard Liquid, using a filter that doesn't exist will fail silently by default.  In Liquid.NET, referencing an undefined filter will throw an error:
+
+*Standard Liquid*
+
+```liquid
+    {{ 1 | add: 1 }}
+```
+`===> 1
+
+*Liquid.NET*
+
+```liquid
+    {{ 1 | add: 1 }}
+```
+`===> Unknown filter: 'add'
+
