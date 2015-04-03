@@ -33,3 +33,7 @@ In Standard Liquid, using a filter that doesn't exist will fail silently by defa
 ```
 `===> Unknown filter: 'add'`
 
+## Edge Cases:
+
+`truncate`: Rendering very short strings is slightly different.
+
