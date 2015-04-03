@@ -24,12 +24,12 @@ In Standard Liquid, using a filter that doesn't exist will fail silently by defa
 ```liquid
     {{ 1 | add: 1 }}
 ```
-`===> 1
+`===> 1`
 
 *Liquid.NET*
 
 ```liquid
     {{ 1 | add: 1 }}
 ```
-`===> Unknown filter: 'add'
+`===> Unknown filter: 'add'`
 
