@@ -33,6 +33,14 @@ In Standard Liquid, using a filter that doesn't exist will fail silently by defa
 ```
 `===> Unknown filter: 'add'`
 
+## Parsing
+
+Parsing is slightly stricter in Liquid.NET. Liquid.NET will give you an error when:
+
+1) A `break` or `continue` tag occurs outside of a for loop
+2) A variable name is invalid e.g. `{% assign 123 = 'bar' %}`
+...
+
 ## Edge Cases:
 
 `truncate`: Rendering very short strings is slightly different.
