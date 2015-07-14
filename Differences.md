@@ -1,4 +1,7 @@
+# Differences from Shopify Liquid:
+
 Liquid.NET can group `if` expressions using parentheses, which is [not currently possible in liquid](https://github.com/Shopify/liquid/issues/138).
+
 
 ```liquid
     {% if (false and true) or true %}Result #1 is true{% endif %}
@@ -46,3 +49,6 @@ Parsing is stricter in Liquid.NET. Liquid.NET will give you an error when:
 
 `truncate`: Rendering very short strings is slightly different.
 
+# Differences from Dotliquid
+
+the `plus` filter converts strings to numbers before adding them, rather than concatenating them.
