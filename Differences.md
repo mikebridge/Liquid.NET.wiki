@@ -2,7 +2,9 @@
 
 # Incompatibilities
 
-Truth tests are slightly different between [Shopify Liquid and Liquid.NET](Truthiness)
+Truth tests are slightly different between [Shopify Liquid and Liquid.NET](Truthiness).
+
+There is no such thing as a "drop" or any other special class in the Liquid.NET context.  Anything that looks like an object is a `hash`.
 
 # Additions
 
@@ -23,38 +25,3 @@ You can negate an expression with `not`:
 ```
 
 `===> Not false is true.`
-
-Liquid.NET does not throw errors to the caller.  By default it will try to recover, and render errors into the final version.  (You will be able to get a List of them---this is a TODO item.)  
-
-In Standard Liquid, using a filter that doesn't exist will fail silently by default.  In Liquid.NET, referencing an undefined filter will throw an error:
-
-*Standard Liquid*
-
-```liquid
-    {{ 1 | add: 1 }}
-```
-`===> 1`
-
-*Liquid.NET*
-
-```liquid
-    {{ 1 | add: 1 }}
-```
-`===> Unknown filter: 'add'`
-
-## Parsing
-
-Parsing is stricter in Liquid.NET. Liquid.NET will give you an error when:
-
-1) A `break` or `continue` tag occurs outside of a for loop
-2) A variable name is invalid e.g. `{% assign 123 = 'bar' %}`
-3) A range has an extra dot e.g. `{% for i in (1...5) %}`...
-...
-
-## Edge Cases:
-
-`truncate`: Rendering very short strings is slightly different.
-
-# Differences from Dotliquid
-
-the `plus` filter converts strings to numbers before adding them, rather than concatenating them.
