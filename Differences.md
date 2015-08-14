@@ -1,5 +1,11 @@
 # Differences from Shopify Liquid:
 
+# Incompatibilities
+
+Truth tests are slightly different between [Shopify Liquid and Liquid.NET](Truthiness)
+
+# Additions
+
 Liquid.NET can group `if` expressions using parentheses, which is [not currently possible in liquid](https://github.com/Shopify/liquid/issues/138).
 
 
