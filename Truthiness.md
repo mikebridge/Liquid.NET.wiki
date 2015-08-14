@@ -1,4 +1,4 @@
-# Shopify Liquid vs. Liquid.NET
+# Value Comparisons in Shopify Liquid vs. Liquid.NET
 ## Mostly The Same But Not Quite
 
 Shopify's [basic definition of truthiness](https://docs.shopify.com/themes/liquid-documentation/basics/true-and-false) is fairly straightforward: `nil` and `false` are **FALSE** and everything else is **TRUE**.
