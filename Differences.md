@@ -8,7 +8,7 @@ There is no such thing as a "drop" or any other special class in the Liquid.NET 
 
 # Additions
 
-Liquid.NET can group `if` expressions using parentheses, which is [not currently possible in liquid](https://github.com/Shopify/liquid/issues/138) [also](https://github.com/Shopify/liquid/issues/526).
+Liquid.NET can group `if` expressions using parentheses, which is [not currently possible in liquid].[(https://github.com/Shopify/liquid/issues/138) [also](https://github.com/Shopify/liquid/issues/526)].
 
 
 ```liquid
