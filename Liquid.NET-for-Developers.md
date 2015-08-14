@@ -1,6 +1,3 @@
-You can use Liquid.NET similar to the way that you use Liquid, but there are some significant differences.
+Although the Liquid.NET templating language is very close to Shopify Liquid, the Liquid.NET C# code is very different from the Shopify Ruby implementation.
 
 
-Also:
-
-- Casting and dereferencing variables is taken care of for you by the template evaluator.
