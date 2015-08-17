@@ -39,7 +39,7 @@ In Liquid.NET, the "?" operators (such as `.blank?` work exactly as do the equiv
 The `empty`, `blank`, `present` keywords return `true` when used with the `==` operator the following cases:
 
 - `empty`: Returns true if 1) a value is `nil`, OR 2) a value is an **empty `string` without whitespace** OR 3) The value is `collection` with no elements OR 4) The value is a `hash` with no keys.
-- `blank`: Returns true if 1) a value is `nil`, OR 2) a value is an **empty `string` or only whitespace** OR 3) The value is `collection` with no elements OR 4) The value is a `hash` with no keys.
+- `blank`: Returns true if 1) a value is `nil`, OR 2) a value is an **empty `string` or only whitespace** OR 3) The value is `collection` with no elements OR 4) The value is a `hash` with no keys.  You would use `blank` where you would use `String.IsNullOrWhiteSpace()` in C# on strings, or `! x.Any()` on collections.
 - `present`: returns true if the value is not blank.  Present is intended to be used as "not nil and not whitespace", i.e. "Is there a value present that can be displayed".
 
 # Why does `nil != false` and `false != empty` but `nil == empty`
