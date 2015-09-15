@@ -6,14 +6,14 @@ A Liquid.NET filter looks something like this
    {{ [filter expression] | myfilter: [list of arguments] }}
 ```
 
-An expression is either a singe value, or a value that is piped through a chain of filters:
+An expression is either a single value, or the result of piping a value through a chain of filters:
 
 ```liquid
   {{ "1,2,3," | rstrip: "," | split: "," | join: "-"}}
   --> "1-2-3"
 ```
 
-In Shopify liquid, a filter has one argument, which a developer must parse herself.  However, Liquid.NET allows you to pass comma-separated arguments, which will be evaluated before they are passed in.  
+In Shopify liquid, a filter has one argument, which a developer must parse herself.  However, Liquid.NET allows a developer to pass comma-separated arguments, which will be evaluated before they are passed in.  
 
 ```liquid
    {{ echo_args: 1, 3.0, "HELLO", myvar}}
@@ -21,10 +21,10 @@ In Shopify liquid, a filter has one argument, which a developer must parse herse
 
 # Input & Output
 
-To write a filter, you need to accept 
+To write a filter, you need write a class that accepts three things:
 
-1) the result of the "filter expression", which will be an `IExpressionConstant`, and is passed to the constructor.
-2) the "list of arguments", which is a set of `IExpressionConstant`s passed to a method called `ApplyTo`
+1) the result of the "filter expression", which will be an `IExpressionConstant`, and is passed your `ApplyTo` method(s).
+2) the "list of arguments", which is a set of `IExpressionConstant`s and is passed to a your constructor
 3) an `ITemplateContext`, which holds values for the current state of the rendering, and is also passed to `ApplyTo`.
 
 A filter takes the `ITemplateContext` and `IExpressionConstant`s and returns a `LiquidExpressionResult`.  A `LiquidExpressionResult` is a wrapper around an "Error" or "Success" value.
@@ -71,8 +71,34 @@ However, you could also make the `Source` and `Destination` types more specific.
     }
 ```
 
-## Nil
-You can implement `IFilterExpression<in TSource, out TResult>`, or you can subclass `FilterExpression<in TSource, out TResult`.  The latter does some poor-man's pattern matching that helps you implement different functionality for different types without having to do a lot of type checking.  It also gives you some default logic for handling nil: return nothing.  If you're writing a filter and want it to do something else when it is passed `nil`, you can override `ApplyToNil`.  See the [`default` filter implementation](https://github.com/mikebridge/Liquid.NET/blob/master/Liquid.NET/src/Filters/DefaultFilter.cs) for an example of how this might work.
+The filter arguments are cast (or not) using almost the same logic.  If you pass two integers as an argument to the following constructor, you'll receive a `StringValue` and a `NumericValue`:
+
+```liquid
+    public MyFilter(StringValue str, IExpressionConstant expr)
+    {
+        // when rendering the filter {{ abc | myfilter 1, 2 }}, this will receive
+        // str == StringValue("1") and expr == NumericValue(2).
+    }
+```
+
+The only difference is with `nil`--- if you are implementing FilterExpression, your constructor may see a `null` value in the case where an argument evaluates to `nil` or is missing.  But in an `ApplyTo()` command you will not receive a nil value
+
+# FilterExpression vs. IFilterExpression
+
+You can implement `IFilterExpression<in TSource, out TResult>`, or you can subclass `FilterExpression<in TSource, out TResult`.  FilterExpression gives you help with two things:
+
+1) it implements some poor-man's pattern matching so that you can implement different logic for different types without having to do a lot of type checking.  
+2) it gives you some default logic for handling nil: it returns nothing.  
+
+This is just intended to handle Ruby-esque polymorphic logic without having to do a lot of type-checking or null handling.
+
+## Polymorphism in FilterExpressions
+
+If you want different logic for 
+
+## Nil in FilterExpressions
+
+If you're writing a filter with FilterExpression and want it to do something else when it is passed `nil`, you can override `ApplyToNil`.  See the [`default` filter implementation] (https://github.com/mikebridge/Liquid.NET/blob/master/Liquid.NET/src/Filters/DefaultFilter.cs) for an example of how this might work.
 
 
 
