@@ -31,11 +31,11 @@ We can create a simple `upcase` filter like this:
     }
 ```
 
-The declaration `FilterExpression<StringValue, StringValue>` says that you will accept a string, and return a string.  Any value which is not a string will have been converted to a string before you see it---so liquid like `{{ 1.0 | upcase }}` will still work fine without having to worry about how to apply casting or rendering logic.  All you need to know is how to unwrap the input and return the result.
+The declaration `FilterExpression<StringValue, StringValue>` says that you will accept a string, and return a string.  Any value which is not a string will have been converted to a string before you see it---so liquid like `{{ 1.0 | upcase }}` will still work.  
 
 By overriding ApplyTo, you handle the incoming value from the filter expression.  You can unwrap the StringValue's underlying String by calling `StringValue.StrVal`, or here we just called `.toString()`, which has the same effect.
 
-Note that there is no null check.  You will never receive a `null` argument in ApplyTo---more on this later.
+You don't have to worry about casting a NumericValue to a string, how to render a NumericValue, or what to do with nil.   This means that you do not need to do a null check.  You will never receive a `null` argument in ApplyTo---more on this later.
 
 Finally, you need to wrap the result of ApplyTo in a `LiquidExpressionResult`.  LiquidExpressionResult has some static helper methods that help you with the wrapper classes.  For now, we're returning a successful String result, though in reality the return value is slightly more complex than that.
 
