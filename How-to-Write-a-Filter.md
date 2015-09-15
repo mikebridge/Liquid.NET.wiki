@@ -17,6 +17,28 @@ In Shopify liquid, a filter has one argument, which a developer must parse herse
    {{ echo_args: 1, 3.0, "HELLO", myvar}}
 ```
 
+# A Simple Example
+
+We can create a simple `upcase` filter which takes an ArrayValue and a separator and returns a StringValue
+
+```
+    public class MyUpCaseFilter : FilterExpression<StringValue, StringValue>
+    {
+        public override LiquidExpressionResult ApplyTo(ITemplateContext ctx, StringValue liquidExpression) 
+        {
+            return LiquidExpressionResult.Success(liquidExpression.ToString().ToUpper());
+        }
+    }
+```
+
+The declaration `FilterExpression<StringValue, StringValue>` says that you will accept a string, and return a string.  Any value which is not a string will be converted to a string.
+
+By overriding ApplyTo, you handle the incoming value from the filter expression.  You can unwrap the StringValue's underlying String by calling `StringValue.StrVal`, or here we just called .toString(), which does the same thing.
+
+Note that there is no null check.  You will never receive a `null` argument in ApplyTo---more on this later.
+
+Finally, you need to wrap the result of ApplyTo in a `LiquidExpressionResult`.  LiquidExpressionResult has some static helper methods that help you with the wrapper classes.  For now, we're returning a successful String result, though in reality the return value is slightly more complex than that.
+
 # Input & Output
 
 To write a filter, you need write a class that has:
@@ -98,6 +120,5 @@ If you want different logic for
 ## Nil in FilterExpressions
 
 If you're writing a filter with FilterExpression and want it to do something else when it is passed `nil`, you can override `ApplyToNil`.  See the [`default` filter implementation] (https://github.com/mikebridge/Liquid.NET/blob/master/Liquid.NET/src/Filters/DefaultFilter.cs) for an example of how this might work.
-
 
 
