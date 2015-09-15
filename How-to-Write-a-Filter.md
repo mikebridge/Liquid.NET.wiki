@@ -17,7 +17,7 @@ In Shopify liquid, a filter has one argument, which a developer must parse herse
    {{ echo_args: 1, 3.0, "HELLO", myvar}}
 ```
 
-# A Simple Example with No Polymorphism
+## A Simple Example with No Polymorphism
 
 We can create a simple `upcase` filter like this:
 
@@ -39,9 +39,11 @@ You don't have to worry about casting a NumericValue to a string, how to render 
 
 Finally, you need to wrap the result of ApplyTo in a `LiquidExpressionResult`.  LiquidExpressionResult has some static helper methods that help you with the wrapper classes.  For now, we're returning a successful String result, though in reality the return value is slightly more complex than that.
 
-# A Simple Example with Polymorphism
+## A Simple Example with Polymorphism
 
+Some liquid filters can handle more than one type of input.  You can do simple polymorphism over the standard IExpressionConstant-derived types by overriding the appropriate ApplyTo methods, and providing a fallback method for any types not explicitly handled.
 
+..
 
 # Input & Output
 
