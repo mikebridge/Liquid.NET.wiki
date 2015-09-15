@@ -1,5 +1,3 @@
-# Intro to Filters
-
 A Liquid.NET filter looks something like this
 
 ```liquid
@@ -21,15 +19,16 @@ In Shopify liquid, a filter has one argument, which a developer must parse herse
 
 # Input & Output
 
-To write a filter, you need write a class that accepts three things:
+To write a filter, you need write a class that has:
 
-1) the result of the "filter expression", which will be an `IExpressionConstant`, and is passed your `ApplyTo` method(s).
-2) the "list of arguments", which is a set of `IExpressionConstant`s and is passed to a your constructor
-3) an `ITemplateContext`, which holds values for the current state of the rendering, and is also passed to `ApplyTo`.
+1) one or more `ApplyTo` methods to handle the the "filter expression" that is being piped into your filter.
+2) a constructor that accepts the "list of arguments".  The arguments are a set of `IExpressionConstant`s.
 
-A filter takes the `ITemplateContext` and `IExpressionConstant`s and returns a `LiquidExpressionResult`.  A `LiquidExpressionResult` is a wrapper around an "Error" or "Success" value.
+Your ApplyTo method also receives the `ITemplateContext` object, which contains the current state of the rendering, such as the variable stack.
 
-Lastly, you need to register the filter with the rendering engine.
+A filter will return a `LiquidExpressionResult`, which contains an "Error" or "Success" value.
+
+Lastly, a filter needs to register the filter with the rendering engine.
 
 # Casting
 
