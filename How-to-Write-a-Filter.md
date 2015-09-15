@@ -17,9 +17,9 @@ In Shopify liquid, a filter has one argument, which a developer must parse herse
    {{ echo_args: 1, 3.0, "HELLO", myvar}}
 ```
 
-# A Simple Example
+# A Simple Example with No Polymorphism
 
-We can create a simple `upcase` filter which takes an ArrayValue and a separator and returns a StringValue
+We can create a simple `upcase` filter like this:
 
 ```
     public class MyUpCaseFilter : FilterExpression<StringValue, StringValue>
@@ -31,13 +31,17 @@ We can create a simple `upcase` filter which takes an ArrayValue and a separator
     }
 ```
 
-The declaration `FilterExpression<StringValue, StringValue>` says that you will accept a string, and return a string.  Any value which is not a string will be converted to a string.
+The declaration `FilterExpression<StringValue, StringValue>` says that you will accept a string, and return a string.  Any value which is not a string will have been converted to a string before you see it---so liquid like `{{ 1.0 | upcase }}` will still work fine without having to worry about how to apply casting or rendering logic.  All you need to know is how to unwrap the input and return the result.
 
-By overriding ApplyTo, you handle the incoming value from the filter expression.  You can unwrap the StringValue's underlying String by calling `StringValue.StrVal`, or here we just called .toString(), which does the same thing.
+By overriding ApplyTo, you handle the incoming value from the filter expression.  You can unwrap the StringValue's underlying String by calling `StringValue.StrVal`, or here we just called `.toString()`, which has the same effect.
 
 Note that there is no null check.  You will never receive a `null` argument in ApplyTo---more on this later.
 
 Finally, you need to wrap the result of ApplyTo in a `LiquidExpressionResult`.  LiquidExpressionResult has some static helper methods that help you with the wrapper classes.  For now, we're returning a successful String result, though in reality the return value is slightly more complex than that.
+
+# A Simple Example with Polymorphism
+
+
 
 # Input & Output
 
@@ -120,5 +124,4 @@ If you want different logic for
 ## Nil in FilterExpressions
 
 If you're writing a filter with FilterExpression and want it to do something else when it is passed `nil`, you can override `ApplyToNil`.  See the [`default` filter implementation] (https://github.com/mikebridge/Liquid.NET/blob/master/Liquid.NET/src/Filters/DefaultFilter.cs) for an example of how this might work.
-
 
