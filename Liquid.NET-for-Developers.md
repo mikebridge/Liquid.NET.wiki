@@ -15,7 +15,6 @@ Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`
 | collection | ArrayValue  |
 | hash | DictionaryValue  |
 | range* | GeneratorValue  |
-| ------------- | ------------- |
 
 *Ranges are currently only available in a few places---most of the rest of this discussion doesn't apply to them.  More on this later.*
 
