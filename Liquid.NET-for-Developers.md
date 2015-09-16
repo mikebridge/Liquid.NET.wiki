@@ -22,3 +22,4 @@ Arrays and Dictionaries are heterogeneous, so an array can hold a mix of types, 
 
 A numeric has an underlying type, which is `int`, `long`, `decimal` or `BigInteger`.  You can create a NumericValue with the static constructor `NumericValue.Create(val)`.  This means that if you create a numeric value with the decimal "3.00", it will render as "3.00".  If you do math with two numeric values, it will attempt to use the precision of the most precise value, so an "int" NumericValue times a "decimal" NumericValue will yield a decimal NumericValue.
 
+# Filters
