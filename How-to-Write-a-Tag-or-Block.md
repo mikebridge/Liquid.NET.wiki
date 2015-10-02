@@ -69,12 +69,11 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
         TreeNode<IASTNode> liquidBlock,
         IList<Option<IExpressionConstant>> args)
     {
+        // evaluate the contents of the block
         var result = EvalLiquidBlock(renderingVisitor, liquidBlock);
 
-        var words = result.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
-        return new StringValue(String.Join(" ",
-            words.Select(x => new String(x.Reverse().ToArray()))));
+        // perform the tag logic in the string result and return it so it can be rendered.
+        return Reverse(result);
     }
 
     private static String EvalLiquidBlock(RenderingVisitor renderingVisitor, TreeNode<IASTNode> liquidBlock)
