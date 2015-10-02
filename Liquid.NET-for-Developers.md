@@ -4,7 +4,7 @@ Although the Liquid.NET templating language is very close to Shopify Liquid, the
 
 Parsing a template requires a minimum of three things:
 
-1. generate a LiquidTemplate object from a string of raw liquid code
+1. generate a (LiquidTemplate)[https://github.com/mikebridge/Liquid.NET/blob/master/Liquid.NET/src/LiquidTemplate.cs] object from a string of raw liquid code
 2. creating a context (which maintains the state of the parsing, like variables)
 3. merging the two together using LiquidTemplate.Render(ctx:ITemplateContext)
  
