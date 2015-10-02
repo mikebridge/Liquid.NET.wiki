@@ -24,15 +24,16 @@ The arguments give you access to something that allows you to render the argumen
 1) *`renderingVisitor`*: can render your content.  Most of the time you will want to 1) evaluate the AST with the renderingVisitor and capture the result, then 2) manipulate that result and give it back to the renderer or the templateContext.  The first may follow this pattern:
 
 ```C#
-    String result = "";             
+    String evaledBlock = "";             
 
-    // override the place where the text goes so that we can capture it
-    renderingVisitor.PushTextAccumulator(str => result += str);
-    renderingVisitor.StartWalking(liquidBlock);
+    // evaluate the tree and place the text result into "evaledBlock".  Note that 
+    // if we don't override the second argument `Action<String>`,
+    // the renderingVisitor will put the result of parsing the liquidBlock
+    // onto it's own current accumulator, meaning that the text will be written
+    // directly into the current result.
+    renderingVisitor.StartWalking(liquidBlock, str => evaledBlock += str);
 
-    // reset the renderingVisitor's text accumulator
-    renderingVisitor.PopTextAccumulator();
-    DoSomethingWithTheResult(result);
+    DoSomethingWithTheResult(evaledBlock);
 ```
 
 *Note*: You could create your own `RenderingVisitor` and capture text with that instead of using the current RenderingVisitor, but you will run into subtle bugs when your tag's content contains side-effecting tags that modify global state such as `cycle`.  It's recommended that you use the RenderingVisitor that's passed in instead of using your own.
@@ -56,7 +57,7 @@ Or you can modify the state of the template context.  For example, you could wri
 3) The *`liquidBlock`*: is content that appears between the tags comes in the `liquidBlock`.  It's in the form of an AST fragment, and you can render it by calling `RenderingVisitor.StartWalking`:
 
 ```csharp
-    renderingVisitor.StartVisiting(liquidBlock);
+    renderingVisitor.StartWalking(liquidBlock, myAccumulator);
 ```
 
 4) *`args`* is a list of the `IExpressionConstant`s arguments that were passed to the block.  These have already been evaluated (in contrast to other implementations of liquid).
