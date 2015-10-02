@@ -56,7 +56,7 @@ Or you can modify the state of the template context.  For example, you could wri
     new LiquidASTRenderer().StartVisiting(renderingVisitor, liquidBlock);
 ```
 
-4) The args is a list of `IExpressionConstant`s 
+4) *`args`* is a list of the `IExpressionConstant`s arguments that were passed to the block.  These have already been evaluated (in contrast to other implementations of liquid).
 
 ## A Custom Block Example
 
