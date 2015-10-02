@@ -2,6 +2,29 @@ Although the Liquid.NET templating language is very close to Shopify Liquid, the
 
 The main things you will need to do in C# are to parse a template, as well as how to write a tag, block or filter.
 
+# Getting Started
+
+```csharp
+String myTemplate = "Hello {{ greeting }}";
+
+// Create a context
+ITemplateContext ctx = new TemplateContext()
+              .DefineLocalVariable("greeting", "World")
+              .WithAllFilters();
+
+// Parse the string into a LiquidTemplate
+LiquidTemplate ast = LiquidTemplate.Create(templateString);
+
+// Merge the context into the template
+String result = template.Render(ctx);
+
+// Show the result
+Console.WriteLine(result);
+
+==> 
+   "Hello World"
+```
+
 # Types
 
 Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.  Any of these can take the value "nil".  These are represented with C# classes that implement IExpressionConstant.
