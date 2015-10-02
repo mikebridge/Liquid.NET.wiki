@@ -8,7 +8,7 @@ A tag can be either closed or unclosed:
 
 If a tag has an "end" markup then it's a block.
 
-# Simple Block
+## Blocks
 
 To create a block you need to create a class which overrides `ICustomBlockTagRenderer`.  This has one method:
 
@@ -56,4 +56,44 @@ Or you can modify the state of the template context.  For example, you could wri
 
 4) The args is a list of `IExpressionConstant`s 
 
+## A Custom Block Example
+
+```csharp
+public class WordReverserBlockTag : ICustomBlockTagRenderer
+{
+    public StringValue Render(
+        RenderingVisitor renderingVisitor,
+        ITemplateContext templatecontext,
+        TreeNode<IASTNode> liquidBlock,
+        IList<Option<IExpressionConstant>> args)
+    {
+        var result = EvalLiquidBlock(renderingVisitor, liquidBlock);
+
+        var words = result.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+        return new StringValue(String.Join(" ",
+            words.Select(x => new String(x.Reverse().ToArray()))));
+    }
+
+    private static String EvalLiquidBlock(RenderingVisitor renderingVisitor, TreeNode<IASTNode> liquidBlock)
+    {
+        // Create an accumulator to temporarily shunt the output to our 
+        String result = ""; 
+        Action<String> accumulator = str => result += str; 
+        renderingVisitor.PushTextAccumulator(accumulator); // temporarily shunt the output to our accumulator
+
+        new LiquidASTRenderer().StartVisiting(renderingVisitor, liquidBlock);
+        renderingVisitor.PopTextAccumulator();
+        return result;
+    }
+
+    private static StringValue Reverse(string result)
+    {
+        var words = result.Split(new[] {' '}, StringSplitOptions.RemoveEmptyEntries);
+
+        return new StringValue(String.Join(" ", words.Select(x => new String(x.Reverse().ToArray()))));
+    }
+
+}
+```
 
