@@ -1,19 +1,22 @@
 Although the Liquid.NET templating language is very close to Shopify Liquid, the Liquid.NET C# code is very different from the Shopify Ruby implementation.
 
-The main things you will need to do in C# are to parse a template, as well as how to write a tag, block or filter.
-
 # Getting Started
 
+Parsing a template requires a minimum of three things:
+
+1) generate a LiquidTemplate object from a string of raw liquid code
+2) creating a context (which maintains the state of the parsing, like variables)
+3) merging the two together using LiquidTemplate.Render(ctx:ITemplateContext)
+ 
 ```csharp
-String myTemplate = "Hello {{ greeting }}";
+
+// Parse the liquid string into a LiquidTemplate
+LiquidTemplate ast = LiquidTemplate.Create("Hello {{ greeting }}");
 
 // Create a context
 ITemplateContext ctx = new TemplateContext()
               .DefineLocalVariable("greeting", "World")
               .WithAllFilters();
-
-// Parse the string into a LiquidTemplate
-LiquidTemplate ast = LiquidTemplate.Create(templateString);
 
 // Merge the context into the template
 String result = template.Render(ctx);
