@@ -112,7 +112,7 @@ Now you can try it out:
 
 ```liquid
 {% assign myword = 'hello world' %}
-{% reverseword %}{{ myword }}{% endreverseword %}
+{% reversewords %}{{ myword }}{% endreversewords %}
 ==>
    "world hello"
 ```
