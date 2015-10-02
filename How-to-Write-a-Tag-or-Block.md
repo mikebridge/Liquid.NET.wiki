@@ -1,12 +1,14 @@
 A tag can be either unclosed:
 
-    {% mytag [args]* %}
-
+```liquid
+{% mytag [args]* %}
+```
 or closed:
-
-    {% myblock [args]* %}
-        Inside block
-    {% endmyblock %}
+```liquid
+{% myblock [args]* %}
+    Inside block
+{% endmyblock %}
+```
 
 If a tag has an "end" markup then it's a block.
 
@@ -108,9 +110,9 @@ Once you have a block tag, you need to register it in your template context:
 ```
 Now you can try it out:
 
-```
-   {% assign myword = 'hello world' %}
-   {% reverseword %}{{ myword }}{% endreverseword %}
+```liquid
+{% assign myword = 'hello world' %}
+{% reverseword %}{{ myword }}{% endreverseword %}
 ==>
    "world hello"
 ```
