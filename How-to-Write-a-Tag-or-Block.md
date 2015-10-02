@@ -103,14 +103,14 @@ Once you have a block tag, you need to register it in your template context:
 ```csharp
     var ctx = new TemplateContext()
                    .WithAllFilters()
-                   .WithCustomTagBlockRenderer<WordReverserBlockTag >("reverseword")
+                   .WithCustomTagBlockRenderer<WordReverserBlockTag >("reversewords")
 
 ```
 Now you can try it out:
 
 ```
    {% assign myword = 'hello world' %}
-   {{ myword | reverseword }}
+   {% reverseword %}{{ myword }}{% endreverseword %}
 ==>
-   "dlrow olleh"
+   "world hello"
 ```
