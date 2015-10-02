@@ -19,6 +19,4 @@ One difference between Liquid.NET and Liquid is that Liquid.NET takes care of se
 
 ### Liquid.NET or DotLiquid?
 
-DotLiquid is a great project and has been around for a lot longer than Liquid.NET and is more mature.  There are two reasons why we switched to Liquid.NET—the first is that DotLiquid is not actively maintained, and has fallen out of step with Ruby Liquid.  But the second reason is that Ruby Liquid and DotLiquid share the limitation that they are grammarless parsers, and are therefore difficult to modify and extend.  Shopify is moving to a grammar-ed version of Liquid ([Liquid-c](https://github.com/Shopify/liquid-c)), and Liquid.NET is a similar attempt to follow suit.  
-
-We wrote Liquid.NET as a more complete implementation of Liquid, and is built using a recursive-descent parser, so it is more robust, flexible and extensible.  
+DotLiquid is a great project and has been around for a lot longer than Liquid.NET and is more mature.  There are two reasons why we replaced DotLiquid with Liquid.NET.  The first is that DotLiquid is not actively maintained, and has fallen out of step with Ruby Liquid.  The second reason is that Ruby Liquid and DotLiquid share the limitation that they are grammarless parsers, and are therefore difficult to modify and extend.  Shopify is moving to a grammar-ed version of Liquid ([Liquid-c](https://github.com/Shopify/liquid-c)), and Liquid.NET is a similar attempt to create a more robust parser.
