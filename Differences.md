@@ -8,6 +8,7 @@ There is no such thing as a "drop" or any other special class in the Liquid.NET 
 
 # Additions
 
+## Conditional Grouping
 Liquid.NET can group `if` expressions using parentheses, which is [not currently possible in liquid](https://github.com/Shopify/liquid/issues/138). [[also](https://github.com/Shopify/liquid/issues/526)].
 
 
@@ -25,3 +26,18 @@ You can negate an expression with `not`:
 ```
 
 `===> Not false is true.`
+
+## Macros
+
+You can define your own tags dynamically using the `macro` tag.
+
+```liquid
+{% macro echoargs arg1 %}
+   You said "{{ arg1 }}"
+{% endmacro %}
+{% echoargs "HELLO" %}
+==>
+   You said "HELLO"
+```
+
+
