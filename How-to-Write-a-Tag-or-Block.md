@@ -1,7 +1,8 @@
-A tag can be either closed or unclosed:
-
+A tag can be either unclosed:
 
     {% mytag [args]* %}
+
+or closed:
 
     {% myblock [args]* %}
         Inside block
