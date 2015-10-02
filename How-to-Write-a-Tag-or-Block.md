@@ -28,7 +28,7 @@ The arguments give you access to something that allows you to render the argumen
 
     // override the place where the text goes so that we can capture it
     renderingVisitor.PushTextAccumulator(str => result += str);
-    new LiquidASTRenderer().StartVisiting(renderingVisitor, liquidBlock);
+    renderingVisitor.StartWalking(liquidBlock);
 
     // reset the renderingVisitor's text accumulator
     renderingVisitor.PopTextAccumulator();
@@ -53,10 +53,10 @@ Or you can modify the state of the template context.  For example, you could wri
 2) The *`templateContext`*: 
 
 
-3) The *`liquidBlock`*: is content that appears between the tags comes in the `liquidBlock`.  It's in the form of an AST fragment, and you can pass it to a `LiquidASTRenderer` to get the final rendered content:
+3) The *`liquidBlock`*: is content that appears between the tags comes in the `liquidBlock`.  It's in the form of an AST fragment, and you can render it by calling `RenderingVisitor.StartWalking`:
 
 ```csharp
-    new LiquidASTRenderer().StartVisiting(renderingVisitor, liquidBlock);
+    renderingVisitor.StartVisiting(liquidBlock);
 ```
 
 4) *`args`* is a list of the `IExpressionConstant`s arguments that were passed to the block.  These have already been evaluated (in contrast to other implementations of liquid).
@@ -100,4 +100,3 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
 
 }
 ```
-
