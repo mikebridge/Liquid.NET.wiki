@@ -76,19 +76,15 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
         // evaluate the contents of the block
         var result = EvalLiquidBlock(renderingVisitor, liquidBlock);
 
-        // perform the tag logic in the string result and return it so it can be rendered.
+        // perform the tag logic in the string result and return it to be rendered.
         return Reverse(result);
     }
 
     private static String EvalLiquidBlock(RenderingVisitor renderingVisitor, TreeNode<IASTNode> liquidBlock)
     {
-        // Create an accumulator to temporarily shunt the output to our 
+        // walk the AST with an accumulator that shunts the output temporarily to "result".
         String result = ""; 
-        Action<String> accumulator = str => result += str; 
-        renderingVisitor.PushTextAccumulator(accumulator); // temporarily shunt the output to our accumulator
-
-        new LiquidASTRenderer().StartVisiting(renderingVisitor, liquidBlock);
-        renderingVisitor.PopTextAccumulator();
+        renderingVisitor.StartWalking(liquidBlock, str => result += str);
         return result;
     }
 
@@ -100,4 +96,21 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
     }
 
 }
+```
+
+Once you have a block tag, you need to register it in your template context:
+
+```csharp
+    var ctx = new TemplateContext()
+                   .WithAllFilters()
+                   .WithCustomTagBlockRenderer<WordReverserBlockTag >("reverseword")
+
+```
+Now you can try it out:
+
+```
+   {% assign myword = 'hello world' %}
+   {{ myword | reverseword }}
+==>
+   "dlrow olleh"
 ```
