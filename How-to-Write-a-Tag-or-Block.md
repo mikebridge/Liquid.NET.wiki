@@ -1,10 +1,11 @@
 A tag can be either closed or unclosed:
 
-   {% mytag [args]* %}
 
-   {% myblock [args]* %}
-       Inside block
-   {% endmyblock %}
+    {% mytag [args]* %}
+
+    {% myblock [args]* %}
+        Inside block
+    {% endmyblock %}
 
 If a tag has an "end" markup then it's a block.
 
