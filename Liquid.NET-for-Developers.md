@@ -33,11 +33,12 @@ Console.WriteLine(result);
 Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.  Any of these can take the value "nil".  These are represented with C# classes that implement IExpressionConstant.
 
 :bangbang: Note: the C# classes changed in the 0.9.2 beta release.
+
 | liquid | C# | 
 | ------------- | ------------- |
-| boolean  | LiquidBoolean  |
-| numeric  | LiquidNumeric  |
-| date  | LiquidDate  |
+| boolean  | LiquidBoolean |
+| numeric  | LiquidNumeric |
+| date  | LiquidDate |
 | string  | LiquidString  |
 | collection | LiquidCollection  |
 | hash | LiquidHash  |
