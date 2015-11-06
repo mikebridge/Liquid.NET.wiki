@@ -32,21 +32,24 @@ Console.WriteLine(result);
 
 Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.  Any of these can take the value "nil".  These are represented with C# classes that implement IExpressionConstant.
 
+:bangbang: Note: the C# classes changed in the 0.9.2 beta release.
 | liquid | C# | 
 | ------------- | ------------- |
-| boolean  | BooleanValue  |
-| numeric  | NumericValue  |
-| date  | DateValue  |
-| string  | StringValue  |
-| collection | ArrayValue  |
-| hash | DictionaryValue  |
-| range* | GeneratorValue  |
+| boolean  | LiquidBoolean  |
+| numeric  | LiquidNumeric  |
+| date  | LiquidDate  |
+| string  | LiquidString  |
+| collection | LiquidCollection  |
+| hash | LiquidHash  |
+| range* | LiquidRange  |
 
 *Ranges are currently only available in a few places---most of the rest of this discussion doesn't apply to them.  More on this later.*
 
-Arrays and Dictionaries are heterogeneous, so an array can hold a mix of types, and although the keys of a hash are always strings, a value in a dictionary can be of any type.
+`LiquidHashes` and `LiquidCollections` are heterogeneous, meaning that a collection can hold a mix of types, and although the keys of a hash are always strings, a value in a hash can also be of any type.
 
-A numeric has an underlying type, which is `int`, `long`, `decimal` or `BigInteger`.  You can create a NumericValue with the static constructor `NumericValue.Create(val)`.  This means that if you create a numeric value with the decimal "3.00", it will render as "3.00".  If you do math with two numeric values, it will attempt to use the precision of the most precise value, so an "int" NumericValue times a "decimal" NumericValue will yield a decimal NumericValue.
+A numeric has an underlying C# type, which is `int`, `long`, `decimal` or `BigInteger`.  You can create a `LiquidNumeric` with the static constructor `LiquidNumeric.Create(val)`.  This means that if you create a numeric value with the decimal "3.00", it will render as "3.00".  If you do math with two numeric values, it will attempt to use the precision of the most precise value, so an "int" LiquidNumeric times a "decimal" LiquidNumeric will yield a decimal LiquidNumeric.
+
+TODO: Describe the Option<LiquidValue> types.
 
 # Filters
 
