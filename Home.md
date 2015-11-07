@@ -1,5 +1,9 @@
 Liquid.NET is a C# port of [Shopify's Liquid templating language](https://docs.shopify.com/themes/liquid-documentation/basics).
 
+### Quick Start
+
+[Get started with Liquid](https://github.com/mikebridge/Liquid.NET/wiki/Quick-Start)
+
 ### For Designers
 If you're a template designer who already knows Liquid, you should already know everything you need to know—the language should support everything that Liquid supports.  Plus there are a few syntactic shortcuts to reduce the amount of Liquid you need for simple tasks, like `macro`s.
 
