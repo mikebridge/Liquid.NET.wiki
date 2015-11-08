@@ -6,19 +6,21 @@ Here's a simple template that renders a variable in HTML:
 ```
 The C# code to render this template in Liquid.NET looks like this:
 ```C#
-ITemplateContext ctx = new TemplateContext();                               // 1
-ctx.DefineLocalVariable("myvariable", LiquidString.Create("Hello World!")); // 2
-var template = LiquidTemplate.Create("<div>{{myvariable}}</div>");          // 3, 4
+// The TemplateContext stores values that the template can render (along with other values).
+ITemplateContext ctx = new TemplateContext();
+
+// Any values that you want to put into the TemplateContext in Liquid.NET are put into wrappers.   
+// For example, the call to the static factory `LiquidString.Create(String value) will 
+// create a string-wrapper of the type LiquidString.
+ctx.DefineLocalVariable("myvariable", LiquidString.Create("Hello World!"));
+
+// You can generate a template with "LiquidTemplate.Create(String template)".
+// Values that are rendered are wrapped in double-parentheses: "{{" and "}}".
+var template = LiquidTemplate.Create("<div>{{myvariable}}</div>");
 Console.WriteLine(template.Render(ctx));
 
-==> <div>Hello World!</div>
+==> "<div>Hello World!</div>"
 ```
-Things to note here are:
-
-1. The TemplateContext stores values that the template can render (along with other values).
-2. Any values that you want to put into the TemplateContext in Liquid.NET are put into wrappers.   For example, the call to the static factory `LiquidString.Create(String value)` will create a string-wrapper of the type `LiquidString`. 
-3. You can generate a template with `LiquidTemplate.Create(String template)` 
-4. Values that are rendered are wrapped in double-parentheses: `{{` and `}}`.
 
 ## Render a Simple Collection with a "For" Tag
 Liquid can render a "collection" of values like this:  
@@ -31,17 +33,52 @@ Liquid can render a "collection" of values like this:
 </ul>
 ```
 
-```C#
+```Csharp
 ITemplateContext ctx = new TemplateContext();
+
+// You can create an array using the IEnumerable array-creation literal syntax.
+// Here each element is a numeric type.
 ctx.DefineLocalVariable("mycollection", new LiquidCollection{{ 
    LiquidNumeric.Create(2),
    LiquidNumeric.Create(4),
    LiquidNumeric.Create(6)
 }};
+
+// A tag uses the delimiters "{%" and "%}".
 var template = LiquidTemplate.Create("<ul>{% for item in items %}<li>{{item}}</li>{% endfor %}</ul>");
 Console.WriteLine(template.Render(ctx));
 
-==> <ul><li>2</li><li>4</li><li>6</li></ul>
+==> "<ul><li>2</li><li>4</li><li>6</li></ul>"
 ```
 
-Here we used a Liquid *tag*.  A tag's opening and closing elements will be wrapped in `{%` and `%}`.  It usually wraps html in some way—in this case, it wraps the contents of a for loop.  A tag may have no closing delimiter, but when it does, it will look like `{% end____ %}`.
+Here we used a Liquid *tag*.  A tag usually wraps html in some way.  In this case, it wraps the contents of a for loop.  A tag may have no closing delimiter, but when it does, it will look like `{% end____ %}`.
+
+## Render an Object in a Template
+
+In Liquid.NET, an object is represented by a LiquidHash (which implements [`IDictionary`](https://msdn.microsoft.com/en-us/library/s4ys34ea%28v=vs.110%29.aspx)).  If you're wondering where 
+liquid "drops" are, you can stop looking---they aren't necessary in .Net.
+
+```csharp
+ITemplateContext ctx = new TemplateContext();
+
+// Create a hash with two fields, "first" and "last"
+var nameHash = new LiquidHash
+{
+    {"first", LiquidString.Create("Tobias")},
+    {"last", LiquidString.Create("Lütke")}
+};
+
+// Create a hash with two fields---one string, and one hash.
+ctx.DefineLocalVariable("greeting", new LiquidHash
+{
+    {"address", LiquidString.Create("Hello")},
+    {"name", nameHash}
+});
+
+// You can reference arbitrarily nested hashes using dots
+var template = LiquidTemplate.Create("You said '{{ greeting.address }} {{ greeting.name.first }} {{ greeting.name.last }}'");
+
+==> "You said 'Hello Tobias Lütke'"
+
+```
+
