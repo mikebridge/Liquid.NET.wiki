@@ -6,12 +6,14 @@ Here's a simple template that renders a variable in HTML:
 ```
 The C# code to render this template in Liquid.NET looks like this:
 ```C#
-// The TemplateContext stores values that the template can render (along with other values).
+// The TemplateContext stores values that the template can render 
+// (along with other values).
 ITemplateContext ctx = new TemplateContext();
 
-// Any values that you want to put into the TemplateContext in Liquid.NET are put into wrappers.   
-// For example, the call to the static factory `LiquidString.Create(String value) will 
-// create a string-wrapper of the type LiquidString.
+// Any values that you want to put into the TemplateContext in Liquid.NET 
+// are put into wrappers.  For example, the call to the static factory 
+// LiquidString.Create(String value) will create a string-wrapper of the 
+// type LiquidString.
 ctx.DefineLocalVariable("myvariable", LiquidString.Create("Hello World!"));
 
 // You can generate a template with "LiquidTemplate.Create(String template)".
@@ -36,8 +38,8 @@ Liquid can render a "collection" of values like this:
 ```Csharp
 ITemplateContext ctx = new TemplateContext();
 
-// You can create an array using the IEnumerable array-creation literal syntax.
-// Here each element is a numeric type.
+// You can create an array using the IEnumerable array-creation literal.
+// Here, each element is a numeric type.
 ctx.DefineLocalVariable("mycollection", new LiquidCollection{{ 
    LiquidNumeric.Create(2),
    LiquidNumeric.Create(4),
@@ -45,7 +47,9 @@ ctx.DefineLocalVariable("mycollection", new LiquidCollection{{
 }};
 
 // A tag uses the delimiters "{%" and "%}".
-var template = LiquidTemplate.Create("<ul>{% for item in items %}<li>{{item}}</li>{% endfor %}</ul>");
+var template = LiquidTemplate.Create("<ul>{% for item in items %}" +
+    "<li>{{item}}</li>" +
+    "{% endfor %}</ul>");
 Console.WriteLine(template.Render(ctx));
 
 ==> "<ul><li>2</li><li>4</li><li>6</li></ul>"
@@ -96,12 +100,12 @@ for '{{searchterm | downcase}}'.
 
 ``` C#
 
-// TemplateContext can be initialized with fluent syntax.
+// TemplateContext can be initialized fluently.
 // Add .WithAllFilters() to include the filters.
 ITemplateContext ctx = new TemplateContext()
-                .WithAllFilters()
-                .DefineLocalVariable("resultcount", LiquidNumeric.Create(42))
-                .DefineLocalVariable("searchterm", LiquidString.Create("MiXeDcAsE"));
+        .WithAllFilters()
+        .DefineLocalVariable("resultcount", LiquidNumeric.Create(42))
+        .DefineLocalVariable("searchterm", LiquidString.Create("MiXeDcAsE"));
 
 var template = LiquidTemplate.Create("{{ resultcount }} " +
     "{{ resultcount | pluralize: 'item', 'items' }} were found " +
