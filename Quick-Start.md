@@ -78,7 +78,32 @@ ctx.DefineLocalVariable("greeting", new LiquidHash
 // You can reference arbitrarily nested hashes using dots
 var template = LiquidTemplate.Create("You said '{{ greeting.address }} {{ greeting.name.first }} {{ greeting.name.last }}'");
 
+Console.WriteLine(template.Render(ctx));
+
 ==> "You said 'Hello Tobias Lütke'"
 
 ```
 
+## Alter values with a filter.
+
+You can change a value with a filter.  
+
+``` liquid
+{{ resultcount }} {{ pluralize: 'item', 'items' }} were found for '{{searchterm | downcase}}'.
+```
+
+``` C#
+
+// TemplateContext can be initialized with fluent syntax.
+// Add .WithAllFilters() to include the filters.
+ITemplateContext ctx = new TemplateContext()
+                .WithAllFilters()
+                .DefineLocalVariable("resultcount", LiquidNumeric.Create(42))
+                .DefineLocalVariable("searchterm", LiquidString.Create("MiXeDcAsE"));
+
+var template = LiquidTemplate.Create("{{ resultcount }} {{ resultcount | pluralize: 'item', 'items' }} were found for '{{searchterm | downcase}}'.");
+
+Console.WriteLine(template.Render(ctx));
+
+=> "42 items were found for 'mixedcase'."
+``` 
