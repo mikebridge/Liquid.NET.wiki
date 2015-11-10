@@ -1,5 +1,5 @@
   
-* Updated for version 0.9.5 *
+_Updated for version 0.9.5_
 
 ## A Simple Template
 
