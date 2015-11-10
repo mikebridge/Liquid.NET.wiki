@@ -1,6 +1,7 @@
+  
 * Updated for version 0.9.5 *
 
-# A Simple Template
+## A Simple Template
 
 Here's a simple template that renders a variable in HTML:
 ```liquid
