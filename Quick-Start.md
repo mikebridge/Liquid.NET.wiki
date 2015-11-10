@@ -1,3 +1,5 @@
+* Updated for version 0.9.5 *
+
 # A Simple Template
 
 Here's a simple template that renders a variable in HTML:
@@ -18,8 +20,8 @@ ctx.DefineLocalVariable("myvariable", LiquidString.Create("Hello World!"));
 
 // You can generate a template with "LiquidTemplate.Create(String template)".
 // Values that are rendered are wrapped in double-parentheses: "{{" and "}}".
-var template = LiquidTemplate.Create("<div>{{myvariable}}</div>");
-Console.WriteLine(template.Render(ctx));
+var templateResult = LiquidTemplate.Create("<div>{{myvariable}}</div>");
+Console.WriteLine(template.LiquidTemplate.Render(ctx));
 
 ==> "<div>Hello World!</div>"
 ```
@@ -47,10 +49,10 @@ ctx.DefineLocalVariable("mycollection", new LiquidCollection{{
 }};
 
 // A tag uses the delimiters "{%" and "%}".
-var template = LiquidTemplate.Create("<ul>{% for item in items %}" +
+var templateResult = LiquidTemplate.Create("<ul>{% for item in items %}" +
     "<li>{{item}}</li>" +
     "{% endfor %}</ul>");
-Console.WriteLine(template.Render(ctx));
+Console.WriteLine(templateResult.LiquidTemplate.Render(ctx));
 
 ==> "<ul><li>2</li><li>4</li><li>6</li></ul>"
 ```
@@ -80,10 +82,10 @@ ctx.DefineLocalVariable("greeting", new LiquidHash
 });
 
 // You can reference arbitrarily nested hashes using dots
-var template = LiquidTemplate.Create("You said '{{ greeting.address }} "+ 
+var templateResult = LiquidTemplate.Create("You said '{{ greeting.address }} "+ 
     "{{ greeting.name.first }} {{ greeting.name.last }}'");
 
-Console.WriteLine(template.Render(ctx));
+Console.WriteLine(templateResult.LiquidTemplate.Render(ctx));
 
 ==> "You said 'Hello Tobias Lütke'"
 
@@ -107,11 +109,26 @@ ITemplateContext ctx = new TemplateContext()
         .DefineLocalVariable("resultcount", LiquidNumeric.Create(42))
         .DefineLocalVariable("searchterm", LiquidString.Create("MiXeDcAsE"));
 
-var template = LiquidTemplate.Create("{{ resultcount }} " +
+var templateResult= LiquidTemplate.Create("{{ resultcount }} " +
     "{{ resultcount | pluralize: 'item', 'items' }} were found " +
     "for '{{searchterm | downcase}}'.");
 
-Console.WriteLine(template.Render(ctx));
+Console.WriteLine(templateResult.LiquidTemplate.Render(ctx));
 
 => "42 items were found for 'mixedcase'."
 ``` 
+
+## Handle Errors
+
+There are two kinds of errors in Liquid.NET: parsing errors and rendering errors.  These are returned alongside the results produced by `LiquidTemplate.Create()` and `LiquidTemplate.Render()`.
+
+Parsing errors can occur when you're parsing a liquid template:
+```C#
+var template = "This filter delimiter is not terminated: {{ myfilter";
+var templateResult = LiquidTemplate.Create(template);            
+String error = String.Join(",", templateResult.ParsingErrors.Select(x => x.ToString()));
+Console.WriteLine(error):
+=> "line 1:52 Missing '}}'"
+```
+The result here shows that on line 1, character 52, it was expecting to find the matching '}}' for the filter.
+
