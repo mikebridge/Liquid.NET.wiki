@@ -118,7 +118,7 @@ Console.WriteLine(templateResult.LiquidTemplate.Render(ctx));
 => "42 items were found for 'mixedcase'."
 ``` 
 
-## Handle Errors
+## Handle Parsing Errors
 
 There are two kinds of errors in Liquid.NET: parsing errors and rendering errors.  These are returned alongside the results produced by `LiquidTemplate.Create()` and `LiquidTemplate.Render()`.
 
@@ -126,9 +126,30 @@ Parsing errors can occur when you're parsing a liquid template:
 ```C#
 var template = "This filter delimiter is not terminated: {{ myfilter";
 var templateResult = LiquidTemplate.Create(template);            
-String error = String.Join(",", templateResult.ParsingErrors.Select(x => x.ToString()));
+String error = String.Join(",", templateResult.ParsingErrors
+    .Select(x => x.ToString()));
 Console.WriteLine(error):
+
 => "line 1:52 Missing '}}'"
 ```
 The result here shows that on line 1, character 52, it was expecting to find the matching '}}' for the filter.
 
+## Handle Rendering Errors
+
+At rendering time, you can get *both* rendering and parsing errors.  (Parsing errors may come from an `include` tag.)  This code handles just the rendering errors:
+
+```c#
+ITemplateContext ctx = new TemplateContext().WithAllFilters();
+var parsingResult = LiquidTemplate.Create("Divide by zero result in: {{ 1 | divided_by: 0}}");
+var renderingResult = parsingResult.LiquidTemplate.Render(ctx);
+String error = String.Join(",", renderingResult.RenderingErrors.Select(x => x.Message));
+
+Console.WriteLine("The ERROR was : " + error);
+Console.WriteLine("The RESULT was : " + renderingResult.Result);
+
+==> The ERROR was : Liquid error: divided by 0
+==> The RESULT was : Divide by zero result in: Liquid error: divided by 0
+
+```
+
+Note that the template is still parsed, with the error message rendered.
