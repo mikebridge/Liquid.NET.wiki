@@ -140,9 +140,11 @@ At rendering time, you can get *both* rendering and parsing errors.  (Parsing er
 
 ```c#
 ITemplateContext ctx = new TemplateContext().WithAllFilters();
-var parsingResult = LiquidTemplate.Create("Divide by zero result in: {{ 1 | divided_by: 0}}");
+String template = "Divide by zero result in: {{ 1 | divided_by: 0}}";
+var parsingResult = LiquidTemplate.Create(template);
 var renderingResult = parsingResult.LiquidTemplate.Render(ctx);
-String error = String.Join(",", renderingResult.RenderingErrors.Select(x => x.Message));
+String error = String.Join(",", renderingResult.RenderingErrors
+    .Select(x => x.Message));
 
 Console.WriteLine("The ERROR was : " + error);
 Console.WriteLine("The RESULT was : " + renderingResult.Result);
