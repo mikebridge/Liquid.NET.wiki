@@ -35,19 +35,17 @@ public class MyUpCaseFilter : FilterExpression<LiquidString, LiquidString>
 
 The declaration `FilterExpression<LiquidString, LiquidString>` says that you will _accept a string_, and _return a string_.  Any value which is not a string will have been converted to a string before you see it---so liquid like `{{ 1.0 | upcase }}` will still work.  
 
-By overriding `ApplyTo`, you handle the incoming value from the filter expression.  You can unwrap the `LiquidString`'s underlying String by calling `LiquidString.StrVal`, or here we just called `.ToString()`, which has the same effect.
+This filter's logic is implemented by overriding the `ApplyTo` method that takes a `LiquidString` as an argument.  It accesses the `LiquidString`'s underlying String by calling called `.ToString()`, though it could have called `LiquidString.StrVal` which has the same effect.
 
-You don't have to worry about receiving a value with a non-String type, e.g. casting a `LiquidNumeric` to a string or how to render a `LiquidNumeric`, because the incoming value will be cast as a `LiquidString` for you before you receive it (if possible).  You don't need to do a null check either—you will never receive a `null` argument in `ApplyTo`---more on this later.
+When writing a filter, a developer doesn't have to worry about receiving a value with a non-String type, e.g. casting a `LiquidNumeric` to a string or how to render a `LiquidNumeric`, because the incoming value will be cast as a `LiquidString` before the filter receives it (if possible).  There is no need to do a null check either—the filter will never receive a `null` argument in `ApplyTo`---more on this later.
 
-Finally, you need to wrap the result of `ApplyTo` in a `LiquidExpressionResult`.  `LiquidExpressionResult` has some static helper methods that help you with the wrapper classes.  For now, we're returning a successful `LiquidString` result, though in reality the return value is slightly more complex.
+Finally, the filter needs to wrap the result of `ApplyTo` in a `LiquidExpressionResult`.  `LiquidExpressionResult` has some static helper methods that help with the wrapper classes.  For now, we're returning a successful `LiquidString` result, though in reality the return value is slightly more complex.
 
-## A Simple Example with Polymorphism
+##  A Simple Example with Polymorphism
 
 Some liquid filters can handle more than one type of input.  You can do simple polymorphism over the standard `ILiquidValue`-derived types by overriding the appropriate `ApplyTo` methods, and providing a fallback method for any types not explicitly handled.
 
-..
-
-# Input & Output
+### Input & Output
 
 To write a filter, you need write a class that has:
 
@@ -60,13 +58,13 @@ A filter will return a `LiquidExpressionResult`, which contains an "Error" or "S
 
 Lastly, a filter needs to register the filter with the rendering engine.
 
-# Casting
+### Casting
 
 You can write a polymorphic filter by accepting an `ILiquidValue` and returning an `ILiquidValue` constant---this will allow you to accept any type and return any type:
 
 ```liquid
-// this parameterized type says we'll accept any kind of IExpressionConstant and return any
-// kind of IExpressionConstant 
+// this parameterized type says we'll accept any kind of ILiquidValue and return any
+// kind of ILiquidValue 
 public class MyFilter : FilterExpression<ILiquidValue, ILiquidValue> 
 {
     public override LiquidExpressionResult ApplyTo(ITemplateContext ctx, LiquidString str)
@@ -123,11 +121,6 @@ You can implement `IFilterExpression<in TSource, out TResult>`, or you can subcl
 
 This is implemented this way to make it easier to handle the ad-hoc logic in ruby Liquid when it comes to how values are types are handled, without having to do a lot of parsing, type-checking, casting, and null handling.
 
-## Polymorphism in FilterExpressions
-
-...
-
 ## Nil in FilterExpressions
 
 By default, `FilterExpression` handles `null` for you by passing it along to the next filter, but you could intercept it and return something different.  If you need to return something else, you can override `ApplyToNil`.    See the [`default` filter implementation] (https://github.com/mikebridge/Liquid.NET/blob/master/Liquid.NET/src/Filters/DefaultFilter.cs) for an example of how this might work.
-
