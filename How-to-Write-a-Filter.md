@@ -1,3 +1,5 @@
+_TODO: Update this page with the new type names_
+
 A Liquid.NET filter looks something like this
 
 ```liquid
