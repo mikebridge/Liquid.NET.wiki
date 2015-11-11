@@ -1,3 +1,6 @@
+0.9.6 Nov 10 2015
+* Added POCO support
+
 0.9.5 Nov 10 2015
 * :bangbang: LiquidTemplate.Create() returns a structure with errors instead of throwing them
 * :bangbang: LiquidTemplate.Render() also returns a structure with errors instead of throwing them
