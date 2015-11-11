@@ -1,3 +1,5 @@
+_TODO: Update this page with the new type names_
+
 A tag can be either unclosed:
 
 ```liquid
