@@ -4,7 +4,7 @@ _This page is incomplete—check the [Quick Start Guide](https://github.com/mike
 
 # Types
 
-Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.   These are represented with C# classes that implement `ILiquidValue`.  There is also the value "nil", which has no liquid type. 
+Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.   These are represented with C# classes that implement `ILiquidValue`.  There is also the value `nil`, which has no liquid type. 
 
 | liquid | C# | 
 | ------------- | ------------- |
