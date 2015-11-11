@@ -1,4 +1,4 @@
-_TODO: Update this page with the new type names_
+_Updated for v0.9.6_
 
 A tag can be either unclosed:
 
@@ -18,10 +18,10 @@ If a tag has an "end" markup then it's a block.
 
 To create a block you need to create a class which overrides `ICustomBlockTagRenderer`.  This has one method:
 
-    StringValue Render(RenderingVisitor renderingVisitor,
+    LiquidString Render(RenderingVisitor renderingVisitor,
                        ITemplateContext templateContext,
                        TreeNode<IASTNode> liquidBlock,
-                       IList<Option<IExpressionConstant>> args);
+                       IList<Option<ILiquidValue>> args);
    
 The arguments give you access to something that allows you to render the arguments, the current state of the rendering, the pre-rendered content, and the the tag's arguments:
 
@@ -45,14 +45,14 @@ The arguments give you access to something that allows you to render the argumen
 Normally you will either put the result directly back into the output stream, or else you'll save the result as a value somewhere.  The return value of `Render(...)` is what gets written out to the final result:
 
 ```csharp
-    return new StringValue(myresult);
+    return LiquidString.Create(myresult);
 ```
 
 Or you can modify the state of the template context.  For example, you could write your parsed content into the global variable `uglyglobal` like this:
 
 ```csharp
    templateContext.SymbolTableStack.DefineGlobal("uglyglobal", myresult); // set a variable
-   return new StringValue("");  // render an empty string
+   return new LiquidString("");  // render an empty string
 ```
 
 2) The *`templateContext`*: 
@@ -64,7 +64,7 @@ Or you can modify the state of the template context.  For example, you could wri
     renderingVisitor.StartWalking(liquidBlock, myAccumulator);
 ```
 
-4) *`args`* is a list of the `IExpressionConstant`s arguments that were passed to the block.  These have already been evaluated (in contrast to other implementations of liquid).
+4) *`args`* is a list of the `ILiquidValue`s arguments that were passed to the block.  These have already been evaluated (in contrast to other implementations of liquid).
 
 ## A Custom Block Example
 
@@ -75,7 +75,7 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
         RenderingVisitor renderingVisitor,
         ITemplateContext templatecontext,
         TreeNode<IASTNode> liquidBlock,
-        IList<Option<IExpressionConstant>> args)
+        IList<Option<ILiquidValue>> args)
     {
         // evaluate the contents of the block
         var result = EvalLiquidBlock(renderingVisitor, liquidBlock);
@@ -92,11 +92,11 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
         return result;
     }
 
-    private static StringValue Reverse(string result)
+    private static LiquidValue Reverse(string result)
     {
         var words = result.Split(new[] {' '}, StringSplitOptions.RemoveEmptyEntries);
 
-        return new StringValue(String.Join(" ", words.Select(x => new String(x.Reverse().ToArray()))));
+        return LiquidValue.Create(String.Join(" ", words.Select(x => new String(x.Reverse().ToArray()))));
     }
 
 }
@@ -105,10 +105,9 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
 Once you have a block tag, you need to register it in your template context:
 
 ```csharp
-    var ctx = new TemplateContext()
-                   .WithAllFilters()
-                   .WithCustomTagBlockRenderer<WordReverserBlockTag >("reversewords")
-
+var ctx = new TemplateContext()
+    .WithAllFilters()
+    .WithCustomTagBlockRenderer<WordReverserBlockTag>("reversewords")
 ```
 Now you can try it out:
 
