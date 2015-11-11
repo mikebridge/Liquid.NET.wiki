@@ -13,7 +13,7 @@ An expression is either a single value, or the result of piping a value through 
   --> "1-2-3"
 ```
 
-In Shopify liquid, a filter has one argument, which a developer must parse herself.  However, Liquid.NET allows a developer to pass comma-separated arguments, which will be evaluated before they are passed in.  
+In Shopify liquid, a filter has one argument, which a developer must parse herself.  However, Liquid.NET allows a developer to pass comma-separated arguments, which will be evaluated before your filter sees them.  
 
 ```liquid
    {{ echo_args: 1, 3.0, "HELLO", myvar}}
