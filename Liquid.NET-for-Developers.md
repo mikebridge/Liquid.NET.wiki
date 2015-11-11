@@ -1,7 +1,49 @@
 Although the Liquid.NET templating language is very close to Shopify Liquid, the Liquid.NET C# code is very different from the Shopify Ruby implementation.
 
-_This page is incomplete—check the [Quick Start Guide](https://github.com/mikebridge/Liquid.NET/wiki/Quick-Start) for some examples in the meantime_
+The [Quick Start Guide](https://github.com/mikebridge/Liquid.NET/wiki/Quick-Start) is a good place to start to see what Liquid.NET C# code looks like.
 
+# General Structure
+
+There are several steps to generate a liquid template:
+
+1. Create a context to contains the template's state, including your data
+2. Create a `LiquidTemplate` from a string using `LiquidTemplate.Create()`
+3. Merge your data from the context into the `LiquidTemplate` using `LiquidTemplate.Render()`
+
+```c#
+// create a template context that knows about the standard filters,
+// and define a string variable "myvariable"
+var ctx = new TemplateContext()
+    .WithAllFilters()
+    .DefineLocalVariable("myvariable", LiquidString.Create("Hello World"));
+
+// parse the template and check for errors
+var parsingResult = LiquidTemplate.Create("<div>{{myvariable}}</div>");
+
+if (parsingResult.HasParsingErrors)
+{
+    MyErrorHandler(parsingResult.ParsingErrors);
+    return;
+}
+
+// merge the variables from the context into the template and check for errors
+var renderingResult = parsingResult.LiquidTemplate.Render(ctx);
+if (renderingResult.HasParsingErrors)
+{
+    HandleErrors(renderingResult.ParsingErrors);
+    return;
+}
+if (renderingResult.HasRenderingErrors)
+{
+    HandleErrors(renderingResult.RenderingErrors);
+    return;
+}
+
+Console.WriteLine(renderingResult.Result);
+
+===> "<div>Hello World</div>"
+
+```
 # Types
 
 Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.   These are represented with C# classes that implement `ILiquidValue`.  There is also the value `nil`, which has no liquid type. 
@@ -21,6 +63,8 @@ Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`
 `LiquidHashes` and `LiquidCollections` are heterogeneous, meaning that a collection can hold a mix of types, and although the keys of a hash are always strings, a value in a hash can also be of any type.
 
 A numeric has an underlying C# type, which is `int`, `long`, `decimal` or `BigInteger`.  You can create a `LiquidNumeric` with the static constructor `LiquidNumeric.Create(val)`.  This means that if you create a numeric value with the decimal "3.00", it will render as "3.00".  If you do math with two numeric values, it will attempt to use the precision of the most precise value, so an "int" `LiquidNumeric` times a "decimal" `LiquidNumeric` will yield a decimal `LiquidNumeric`.
+
+
 
 # Filters
 
