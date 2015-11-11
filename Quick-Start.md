@@ -97,7 +97,7 @@ Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx));
 You can transform a value with a filter.  A value is sent to a filter via a vertical pipe, and a filter may take some arguments after a colon, e.g. `{{ myvalue | myfilter: myargs }}`
 
 ``` liquid
-{{ resultcount }} {{ pluralize: 'item', 'items' }} were found 
+{{ resultcount }} {{ resultcount | pluralize: 'item', 'items' }} were found 
 for '{{searchterm | downcase}}'.
 ```
 
