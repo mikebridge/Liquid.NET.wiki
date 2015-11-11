@@ -159,9 +159,10 @@ Note that the template is still parsed, with the error message rendered.
 
 ## Adding POCOs to the Context
 
-You can put a POCO object and its properties into the context by calling the `Object.ToLiquid()` extension method.  This will recursively descend any objects that your POCO points to—so be careful!.  You can decorate any property with the attributes `[Ignore]`, `[IgnoreIfNull]` or `[Name("myrenamedfield")]`, which are self-explanatory.  All the property names are in lower case.
+You can put a POCO object and its properties into the context by calling the `Object.ToLiquid()` extension method.  This will recursively descend any objects that your POCO points to—so be careful!  You can decorate any property with the attributes `[Ignore]`, `[IgnoreIfNull]` or `[Name("myrenamedfield")]`, which are self-explanatory.  All the property names are in lower case.
 
 ```c#
+// Define the regular C# object
 public class MyPoco
 {
     public String MyStringField { get; set; }
@@ -181,6 +182,7 @@ public class MyPoco
     public MyPoco NestedPoco { get; set; }
 }
 
+// instantiate it
 var myPoco = new MyPoco {
     MyStringField = "A string field",
     MyNullableIntField = 123,
@@ -190,11 +192,17 @@ var myPoco = new MyPoco {
     NestedPoco = new MyPoco { MyStringField = "Nested Poco"}
 }
 
+// put it in the context
 ITemplateContext ctx = new TemplateContext()
     .DefineLocalVariable("poco", myPoco.ToLiquid());
 
+// Parse the template
 var parsingResult = LiquidTemplate.Create("Poco Result: {{ poco }}");
+
+// Render the poco by merging it into the template
 var renderingResult = parsingResult.LiquidTemplate.Render(ctx);
+
+// See the result
 Console.WriteLine(renderingResult.Result);
 
 // the result is reformatted for readability.  the default format is JSON.
