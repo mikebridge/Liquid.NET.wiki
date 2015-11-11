@@ -1,5 +1,5 @@
   
-_Updated for version 0.9.5_
+_Updated for version 0.9.6_
 
 ## A Simple Template
 
@@ -159,7 +159,7 @@ Note that the template is still parsed, with the error message rendered.
 
 ## Adding POCOs to the Context
 
-You can put a POCO object and its properties into the context by calling the `Object.ToLiquid()` extension method.  This will recursively descend any objects that your POCO points to—so be careful!.  You can decorate any property with the attributes `[Ignore]`, `[IgnoreIfNull]` or `[Name("myrenamedfield")]`, which are self-explanatory.  All the property names are in lower case. (_added in 0.9.6*_)
+You can put a POCO object and its properties into the context by calling the `Object.ToLiquid()` extension method.  This will recursively descend any objects that your POCO points to—so be careful!.  You can decorate any property with the attributes `[Ignore]`, `[IgnoreIfNull]` or `[Name("myrenamedfield")]`, which are self-explanatory.  All the property names are in lower case.
 
 ```c#
 public class MyPoco
