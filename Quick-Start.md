@@ -156,3 +156,53 @@ Console.WriteLine("The RESULT was : " + renderingResult.Result);
 ```
 
 Note that the template is still parsed, with the error message rendered.
+
+## Adding POCOs to the Context
+
+You can put a POCO object and its properties into the context by calling the `Object.ToLiquid()` extension method.  This will recursively descend any objects that your POCO points to—so be careful!.  You can decorate any property with the attributes `[Ignore]`, `[IgnoreIfNull]` or `[Name("myrenamedfield")]`, which are self-explanatory.  All the property names are in lower case. (_added in 0.9.6*_)
+
+```c#
+public class MyPoco
+{
+    public String MyStringField { get; set; }
+
+    public int? MyNullableIntField { get; set; }
+
+    [LiquidName("myrenamedfield")]
+    public String MyOtherField { get; set; }
+
+    [LiquidIgnoreIfNull]
+    public String MyIgnoreIfNotNullField { get; set; }
+
+    [LiquidIgnore]
+    public String MyIgnoredField { get; set; }
+
+    [LiquidIgnoreIfNull]
+    public MyPoco NestedPoco { get; set; }
+}
+
+var myPoco = new MyPoco {
+    MyStringField = "A string field",
+    MyNullableIntField = 123,
+    MyOtherField = "Some Other Field",
+    MyIgnoredField = "This Shouldn't Show Up",
+    MyIgnoreIfNotNullField = null,
+    NestedPoco = new MyPoco { MyStringField = "Nested Poco"}
+}
+
+ITemplateContext ctx = new TemplateContext()
+    .DefineLocalVariable("poco", myPoco.ToLiquid());
+
+var parsingResult = LiquidTemplate.Create("Poco Result: {{ poco }}");
+var renderingResult = parsingResult.LiquidTemplate.Render(ctx);
+Console.WriteLine(renderingResult.Result);
+
+// the result is reformatted for readability.  the default format is JSON.
+==> Poco Result: { "mystringfield" :      "A string field",
+                   "mynullableintfield" : 123, 
+                   "myrenamedfield" :     "Some Other Field", 
+                   "nestedpoco" : { "mystringfield" :      "Nested Poco", 
+                                    "mynullableintfield" : null, 
+                                    "myrenamedfield" :     null }
+                 }
+
