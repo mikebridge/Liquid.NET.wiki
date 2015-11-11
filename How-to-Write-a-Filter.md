@@ -1,4 +1,4 @@
-_TODO: Update this page with the new type names_
+_Updated for version 0.9.6_
 
 A Liquid.NET filter looks something like this
 
