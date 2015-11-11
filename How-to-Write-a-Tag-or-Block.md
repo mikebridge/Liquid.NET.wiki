@@ -80,13 +80,17 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
         // evaluate the contents of the block
         var result = EvalLiquidBlock(renderingVisitor, liquidBlock);
 
-        // perform the tag logic in the string result and return it to be rendered.
+        // perform the tag logic in the string result and return 
+        // it to be rendered.
         return Reverse(result);
     }
 
-    private static String EvalLiquidBlock(RenderingVisitor renderingVisitor, TreeNode<IASTNode> liquidBlock)
+    private static String EvalLiquidBlock(
+        RenderingVisitor renderingVisitor, 
+        TreeNode<IASTNode> liquidBlock)
     {
-        // walk the AST with an accumulator that shunts the output temporarily to "result".
+        // walk the AST with an accumulator that shunts the output 
+        // temporarily to "result".
         String result = ""; 
         renderingVisitor.StartWalking(liquidBlock, str => result += str);
         return result;
@@ -94,9 +98,11 @@ public class WordReverserBlockTag : ICustomBlockTagRenderer
 
     private static LiquidValue Reverse(string result)
     {
-        var words = result.Split(new[] {' '}, StringSplitOptions.RemoveEmptyEntries);
+        var words = result.Split(new[] {' '}, 
+            StringSplitOptions.RemoveEmptyEntries);
 
-        return LiquidValue.Create(String.Join(" ", words.Select(x => new String(x.Reverse().ToArray()))));
+        return LiquidValue.Create(String.Join(" ", 
+            words.Select(x => new String(x.Reverse().ToArray()))));
     }
 
 }
