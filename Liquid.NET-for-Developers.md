@@ -2,7 +2,7 @@ Although the Liquid.NET templating language is very close to Shopify Liquid, the
 
 The [Quick Start Guide](https://github.com/mikebridge/Liquid.NET/wiki/Quick-Start) is a good place to start to see what Liquid.NET C# code looks like.
 
-# General Structure
+# Basic Template Generation
 
 There are several steps to generate a liquid template:
 
@@ -44,7 +44,7 @@ Console.WriteLine(renderingResult.Result);
 ===> "<div>Hello World</div>"
 ```
 
-# Syntactic Sugar for Error handling
+# Syntactic Sugar for Error Handling
 
 That first example has a lot of ceremony to handle errors.  Here is a more concise way of expressing the same thing (in 0.9.7):
 
