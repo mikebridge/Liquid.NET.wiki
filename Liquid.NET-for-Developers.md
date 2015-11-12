@@ -110,14 +110,12 @@ _Note that the `TemplateContext` is where all the state is kept when you render 
 If you're wondering why the word `Local` appears in `DefineLocalVariable`, it's because it's defining it locally in a symbol table on a stack so that it appears in the right scope.  When we define a variable from here, it's in the global scope.
 
 You can also define several variables simultaneously from one datastructure by passing in an IDictionary:
-```
+```c#
    new TemplateContext()
       .DefineLocalVariable("myvar1", LiquidString.Create("Hello"))
 ```
+**... more to come on putting values in the context**
 
-**... more to come**
-
-```C#
 
 
 ## Filters
