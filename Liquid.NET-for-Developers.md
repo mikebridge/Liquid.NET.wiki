@@ -111,10 +111,10 @@ If you're wondering why the word `Local` appears in `DefineLocalVariable`, it's 
 
 You can also define several variables simultaneously from one datastructure by passing in an IDictionary:
 ```c#
-   new TemplateContext()
-      .DefineLocalVariable("myvar1", LiquidString.Create("Hello"))
+var templateContext = new TemplateContext().WithLocalVariables(
+    new Dictionary<String,Option<ILiquidValue>> {{ "test", LiquidString.Create("TEST")}});
 ```
-**... more to come on putting values in the context**
+
 
 
 
