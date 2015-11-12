@@ -24,9 +24,7 @@ if (parsingResult.HasParsingErrors)
 // and define a string variable "myvariable"
 var ctx = new TemplateContext()
     .WithAllFilters()
-    .DefineLocalVariable("myvariable", LiquidString.Create("Hello World"));
-
-
+    .DefineLocalVariable("myvariable", "Hello World".ToLiquid());
 
 // 3) merge the variables from the context into the template and check for errors
 var renderingResult = parsingResult.LiquidTemplate.Render(ctx);
@@ -68,7 +66,7 @@ var ctx = new TemplateContext()
 
 // The final String output will still be available in .Result, 
 // even when parsing or rendering errors are encountered.
-var renderingResult = liquidTemplate.Render(ctx)
+var result = liquidTemplate.Render(ctx)
     .OnAnyError(errors.Add) // also available: .OnParsingError, .OnRenderingError
     .Result;
 
