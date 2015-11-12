@@ -2,7 +2,7 @@ Although the Liquid.NET templating language is very close to Shopify Liquid, the
 
 The [Quick Start Guide](https://github.com/mikebridge/Liquid.NET/wiki/Quick-Start) is a good place to start to see what Liquid.NET C# code looks like.
 
-# Basic Template Generation
+## Basic Template Parsing & Rendering
 
 There are several steps to generate a liquid template:
 
@@ -44,7 +44,7 @@ Console.WriteLine(renderingResult.Result);
 ===> "<div>Hello World</div>"
 ```
 
-# Syntactic Sugar for Error Handling
+## Syntactic Sugar for Error Handling
 
 That first example has a lot of ceremony to handle errors.  Here is a more concise way of expressing the same thing (in 0.9.7):
 
@@ -75,7 +75,7 @@ Console.WriteLine(renderingResult);
 ===> "<div>Hello World</div>"
 ```
 
-# Types
+## Types
 
 Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.   These are represented with C# classes that implement `ILiquidValue`.  There is also the value `nil`, which has no liquid type. 
 
@@ -97,10 +97,10 @@ A numeric has an underlying C# type, which is `int`, `long`, `decimal` or `BigIn
 
 
 
-# Filters
+## Filters
 
 See [How to Write a Filter](https://github.com/mikebridge/Liquid.NET/wiki/How-to-Write-a-Filter) for more details.
 
-# Tags
+## Tags
 
 See [How to Write a Tag or Block](https://github.com/mikebridge/Liquid.NET/wiki/How-to-Write-a-Tag-or-Block) for more details.
