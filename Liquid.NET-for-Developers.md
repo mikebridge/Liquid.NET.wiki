@@ -95,9 +95,7 @@ Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`
 
 `LiquidHashes` and `LiquidCollections` are heterogeneous, meaning that a collection can hold a mix of types, and although the keys of a hash are always strings, a value in a hash can also be of any type.
 
-A numeric has an underlying C# type, which is `int`, `long`, `decimal` or `BigInteger`.  You can create a `LiquidNumeric` with the static constructor `LiquidNumeric.Create(val)`.  This means that if you create a numeric value with the decimal "3.00", it will render as "3.00".  If you do math with two numeric values, it will attempt to use the precision of the most precise value, so an "int" `LiquidNumeric` times a "decimal" `LiquidNumeric` will yield a decimal `LiquidNumeric`.
-
-
+A numeric has an underlying C# type, which is `int`, `long`, `decimal` or `BigInteger`.  You can create a `LiquidNumeric` with the static constructor `LiquidNumeric.Create(val)`.  This means that if you create a numeric value with the decimal "3.00", it will render as "3.00".  If you do math with two numeric values, it will attempt to use the precision of the most precise value, so an "int" `LiquidNumeric` times a "decimal" `LiquidNumeric` will yield a decimal `LiquidNumeric`.  If you try to use non-supported numeric types like unsigned integers, floats or doubles, they will be coerced into one of the four supported types.
 
 ## Filters
 
