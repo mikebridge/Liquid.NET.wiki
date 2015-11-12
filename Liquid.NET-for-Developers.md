@@ -6,8 +6,8 @@ The [Quick Start Guide](https://github.com/mikebridge/Liquid.NET/wiki/Quick-Star
 
 The three basic steps to generate a liquid template are:
 
-1. Create a context to contains the template's state, including your data
-2. Create a `LiquidTemplate` from a string using `LiquidTemplate.Create()`
+1. Create a `LiquidTemplate` from a string using `LiquidTemplate.Create()`
+2. Create a context that contains the template's state, including your data
 3. Merge your data from the context into the `LiquidTemplate` using `LiquidTemplate.Render()`
 
 ```c#
