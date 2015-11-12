@@ -50,7 +50,7 @@ Console.WriteLine(renderingResult.Result);
 
 That first example has a lot of ceremony to handle errors.  Here is a more concise way of expressing the same thing (in 0.9.7):
 
-```liquid
+```c#
 // create a place to accumulate parsing and rendering errors.
 var errors = new List<LiquidError>();
 
@@ -59,8 +59,7 @@ var liquidTemplate = LiquidTemplate.Create("<div>{{myvariable}}</div>")
     .OnParsingError(errors.Add)
     .LiquidTemplate;
 
-// put code here to handle the parsing errors, return
-// ...
+// [add code here to handle the parsing errors, return]
 
 var ctx = new TemplateContext()
     .WithAllFilters()
@@ -73,8 +72,8 @@ var renderingResult = liquidTemplate.Render(ctx)
     .OnAnyError(errors.Add) // also available: .OnParsingError, .OnRenderingError
     .Result;
 
-// put code here to handle the parsing and rendering errors
-// ...
+// [add code here to handle the parsing and rendering errors]
+
 Console.WriteLine(renderingResult);
 
 ===> "<div>Hello World</div>"
