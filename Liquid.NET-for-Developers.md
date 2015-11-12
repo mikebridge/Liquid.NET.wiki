@@ -42,8 +42,39 @@ if (renderingResult.HasRenderingErrors)
 Console.WriteLine(renderingResult.Result);
 
 ===> "<div>Hello World</div>"
-
 ```
+
+# Syntactic Sugar for Error handling
+
+That first example has a lot of ceremony to handle errors.  Here is a more concise way of expressing the same thing (in 0.9.7):
+
+```liquid
+var ctx = new TemplateContext()
+    .WithAllFilters()
+    .DefineLocalVariable("myvariable", LiquidString.Create("Hello World"));
+
+var errors = new List<LiquidError>();
+
+// Note that you will still get a best-guess LiquidTemplate, even if you encounter errors.
+var liquidTemplate = LiquidTemplate.Create("<div>{{myvariable}}</div>")
+    .OnParsingError(errors.Add)
+    .LiquidTemplate;
+
+if (parsingErrors.Any()) {
+    // handle the parsing errors, return
+}
+
+// The final String output will still be available in .Result, 
+// even when parsing or rendering errors are encountered.
+var renderingResult = liquidTemplate.Render(ctx)
+    .OnAnyError(errors.Add) // also available: .OnParsingError, .OnRenderingError
+    .Result;
+
+Console.WriteLine(renderingResult);
+
+===> "<div>Hello World</div>"
+```
+
 # Types
 
 Types in liquid are `numeric`, `boolean`, `string`, `collection`, `hash`, `date`, and the special type `range`.   These are represented with C# classes that implement `ILiquidValue`.  There is also the value `nil`, which has no liquid type. 
