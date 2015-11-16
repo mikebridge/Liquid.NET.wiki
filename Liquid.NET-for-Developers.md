@@ -101,9 +101,9 @@ A numeric has an underlying C# type, which is `int`, `long`, `decimal` or `BigIn
 
 There are a few different ways to add your `LiquidValue` to the `TemplateContext`.  You can create a value and store it using DefineLocalVariable(String key, ILiquidValue val)
 ```C#
-   new TemplateContext()
-      .DefineLocalVariable("myvar1", LiquidString.Create("Hello"))
-      .DefineLocalVariable("myvar2", LiquidString.Create("World"));
+new TemplateContext()
+    .DefineLocalVariable("myvar1", LiquidString.Create("Hello"))
+    .DefineLocalVariable("myvar2", LiquidString.Create("World"));
 ```
 _Note that the `TemplateContext` is where all the state is kept when you render a LiquidTemplate.  You can re-render the same `LiquidTemplate` instance with different `TemplateContext` once it's been created, but you should always discard a `TemplateContext` and create a new one each time you render a `LiquidTemplate`._
 
@@ -112,10 +112,12 @@ If you're wondering why the word `Local` appears in `DefineLocalVariable`, it's 
 You can also define several variables simultaneously with one data structure by passing in an IDictionary:
 ```c#
 var templateContext = new TemplateContext().WithLocalVariables(
-    new Dictionary<String,Option<ILiquidValue>> {{ "test", LiquidString.Create("TEST")}});
+    new Dictionary<String,Option<ILiquidValue>> {
+        { "test", LiquidString.Create("TEST")}
+    });
 ```
 
-You can make a POCO's properties available via the extension method `ToLiquid()`.  `ToLiquid()` will attempt to write out an object in the correct Liquid type, e.g.:
+You can also create values with the `object` extension method `ToLiquid()`.  `ToLiquid()` will attempt to transform an object into the correct Liquid type, e.g.:
 
 ```c#
 // create a LiquidString
