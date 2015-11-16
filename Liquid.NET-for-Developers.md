@@ -109,14 +109,27 @@ _Note that the `TemplateContext` is where all the state is kept when you render 
 
 If you're wondering why the word `Local` appears in `DefineLocalVariable`, it's because it's defining it locally in a symbol table on a stack so that it appears in the right scope.  When we define a variable from here, it's in the global scope.
 
-You can also define several variables simultaneously from one datastructure by passing in an IDictionary:
+You can also define several variables simultaneously with one data structure by passing in an IDictionary:
 ```c#
 var templateContext = new TemplateContext().WithLocalVariables(
     new Dictionary<String,Option<ILiquidValue>> {{ "test", LiquidString.Create("TEST")}});
 ```
 
+You can make a POCO's properties available via the extension method `ToLiquid()`.  `ToLiquid()` will attempt to write out an object in the correct Liquid type, e.g.:
 
+```c#
+// create a LiquidString
+ITemplateContext ctx = new TemplateContext()
+   .DefineLocalVariable("mystring", "Hello World".ToLiquid());
 
+// create a LiquidNumeric
+ITemplateContext ctx = new TemplateContext()
+   .DefineLocalVariable("poco", 33.ToLiquid());
+
+// create a LiquidHash with a LiquidString field.
+var myPoco = new MyPocoObject{ MyString = "Test String" }
+ITemplateContext ctx = new TemplateContext()
+   .DefineLocalVariable("poco", myPoco.ToLiquid());
 
 ## Filters
 
