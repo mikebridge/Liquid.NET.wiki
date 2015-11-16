@@ -130,6 +130,7 @@ ITemplateContext ctx = new TemplateContext()
 var myPoco = new MyPocoObject{ MyString = "Test String" }
 ITemplateContext ctx = new TemplateContext()
    .DefineLocalVariable("poco", myPoco.ToLiquid());
+```
 
 ## Filters
 
