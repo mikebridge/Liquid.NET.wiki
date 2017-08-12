@@ -22,7 +22,7 @@ ctx.DefineLocalVariable("myvariable", LiquidString.Create("Hello World!"));
 // You can generate a template with "LiquidTemplate.Create(String template)".
 // Values that are rendered are wrapped in double-parentheses: "{{" and "}}".
 var parsingResult = LiquidTemplate.Create("<div>{{myvariable}}</div>");
-Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx));
+Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx).Result);
 
 ==> "<div>Hello World!</div>"
 ```
@@ -53,7 +53,7 @@ ctx.DefineLocalVariable("mycollection", new LiquidCollection{{
 var parsingResult= LiquidTemplate.Create("<ul>{% for item in items %}" +
     "<li>{{item}}</li>" +
     "{% endfor %}</ul>");
-Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx));
+Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx).Result);
 
 ==> "<ul><li>2</li><li>4</li><li>6</li></ul>"
 ```
@@ -86,7 +86,7 @@ ctx.DefineLocalVariable("greeting", new LiquidHash
 var parsingResult= LiquidTemplate.Create("You said '{{ greeting.address }} "+ 
     "{{ greeting.name.first }} {{ greeting.name.last }}'");
 
-Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx));
+Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx).Result);
 
 ==> "You said 'Hello Tobias Lütke'"
 
@@ -114,7 +114,7 @@ var parsingResult= LiquidTemplate.Create("{{ resultcount }} " +
     "{{ resultcount | pluralize: 'item', 'items' }} were found " +
     "for '{{searchterm | downcase}}'.");
 
-Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx));
+Console.WriteLine(parsingResult.LiquidTemplate.Render(ctx).Result);
 
 => "42 items were found for 'mixedcase'."
 ``` 
