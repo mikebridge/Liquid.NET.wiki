@@ -1,3 +1,8 @@
+0.9.7 - Unreleased
+* Build targets netcoreapp1.1 and net462
+* Upgrade IMemoryCache
+* Switch from NUnit to XUnit
+
 0.9.6 Nov 10 2015
 * Added POCO support
 
