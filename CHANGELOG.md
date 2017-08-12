@@ -1,4 +1,5 @@
 0.9.7 - Unreleased
+* Update to Visual Studio 2017
 * Build targets netcoreapp1.1 and net462
 * Upgrade IMemoryCache
 * Switch from NUnit to XUnit
